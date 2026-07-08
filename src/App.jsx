@@ -3,9 +3,9 @@ import io from 'socket.io-client'
 import './App.css'
 
 function App() {
-  const [hubActive, setHubActive] = useState(true)
+  const [hubActive, setHubActive] = useState(false)
   const [phaseTime, setPhaseTime] = useState(0)
-  const [matchTime, setMatchTime] = useState(140) // Total match time in seconds
+  const [matchTime, setMatchTime] = useState(0)
   const [connected, setConnected] = useState(false)
   const [robotAddress, setRobotAddress] = useState('roboRIO-6324-FRC.local')
   const [socket, setSocket] = useState(null)
