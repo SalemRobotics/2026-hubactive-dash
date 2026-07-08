@@ -22,6 +22,12 @@ function App() {
 
   // Get the display status text
   const getStatusText = () => {
+    if (!connected) {
+      return 'NO RIO'
+    }
+    if (matchTime === 0) {
+      return 'READY'
+    }
     if (autonomous) {
       return 'AUTO'
     }
@@ -73,7 +79,12 @@ function App() {
           {formatTime(matchTime)}
         </div>
 
-        <div className={`status-display ${autonomous ? 'auto' : (hubActive ? 'active' : 'inactive')}`}>
+        <div className={`status-display ${
+          !connected ? 'no-rio' :
+          matchTime === 0 ? 'ready' :
+          autonomous ? 'auto' :
+          hubActive ? 'active' : 'inactive'
+        }`}>
           {getStatusText()} {formatTime(phaseTime)}
         </div>
 

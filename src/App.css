@@ -64,6 +64,14 @@ body {
   color: #3b82f6;
 }
 
+.status-display.no-rio {
+  color: #ef4444;
+}
+
+.status-display.ready {
+  color: #9ca3af;
+}
+
 .endgame-warning {
   font-size: 50px;
   font-weight: 700;
