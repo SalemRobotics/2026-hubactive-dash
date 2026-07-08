@@ -2,6 +2,9 @@
 
 A dashboard application that displays whether the FRC hub is active or inactive by reading from NetworkTables.
 
+
+!! This project is entirely AI generated claude slop
+
 ## Current Status
 
 - **Frontend**: Built with React + Vite (fully functional)
