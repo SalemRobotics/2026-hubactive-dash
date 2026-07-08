@@ -54,43 +54,6 @@ function App() {
     }
   }, [])
 
-  // Demo mode: cycle through states (only if not connected to real server)
-  useEffect(() => {
-    if (connected) {
-      return // Use real data from server
-    }
-
-    let stage = 0 // 0=AUTO, 1=ACTIVE, 2=INACTIVE, 3=ENDGAME
-    let phaseRemaining = 10
-    let totalMatchTime = 140
-
-    const interval = setInterval(() => {
-      phaseRemaining -= 1
-      totalMatchTime -= 1
-
-      if (phaseRemaining <= 0) {
-        stage = (stage + 1) % 4
-        if (stage === 0) phaseRemaining = 10 // AUTO: 10 seconds
-        else if (stage === 1) phaseRemaining = 25 // ACTIVE: 25 seconds
-        else if (stage === 2) phaseRemaining = 25 // INACTIVE: 25 seconds
-        else if (stage === 3) phaseRemaining = 30 // ENDGAME: 30 seconds
-      }
-
-      // Reset if match is done
-      if (totalMatchTime <= 0) {
-        totalMatchTime = 140
-        stage = 0
-        phaseRemaining = 10
-      }
-
-      setPhaseTime(phaseRemaining)
-      setMatchTime(totalMatchTime)
-      setAutonomous(stage === 0)
-      setHubActive(stage === 1 || stage === 3)
-    }, 1000)
-
-    return () => clearInterval(interval)
-  }, [connected])
 
   const handleAddressChange = (e) => {
     const newAddress = e.target.value
